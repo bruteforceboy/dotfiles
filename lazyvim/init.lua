@@ -20,6 +20,13 @@ vim.api.nvim_create_autocmd("BufWritePre", {
   end,
 })
 
+-- run rustfmt (via rust-analyzer) on save for Rust files
+vim.api.nvim_create_autocmd("BufWritePre", {
+  pattern = "*.rs",
+  callback = function(args)
+    vim.lsp.buf.format({ bufnr = args.buf, async = false })
+  end,
+})
 -- ---------------------------
 -- clang-format based indentation
 -- ---------------------------
